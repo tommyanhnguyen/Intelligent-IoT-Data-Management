@@ -21,12 +21,16 @@ import { runAnalysis } from '../services/analysisService.js';
 import AnalysisSummary from './AnalysisSummary.jsx';
 import { useApiResponseMonitor } from "../hooks/useApiResponseMonitor";
 import { getAnalysisRun } from '../services/analysisHistoryService.js';
+import { getReplayStatus, startReplay } from '../services/replayService.js';
 import { ANALYSIS_HISTORY_PATH } from '../utils/analysisHistoryRoutes.js';
 
 const Dashboard = ({ datasetId, runId = null, onDatasetName }) => {
   const navigate = useNavigate();
   // --- ALL HOOKS FIRST ---
-  const { data: sensorData, loading, error, isEmpty, isValid } = useSensorData(datasetId);
+  // Live weather replay: the dataset fills over MQTT while it is open.
+  const [replay, setReplay] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const { data: sensorData, loading, error, isEmpty, isValid } = useSensorData(datasetId, false, undefined, refreshKey);
   const { serverStatus } = useApiResponseMonitor(datasetId); // while somebody is just looking at the normal dashboard, the measurements are already accumulating
 
   const data = useMemo(() => {
@@ -105,6 +109,41 @@ const Dashboard = ({ datasetId, runId = null, onDatasetName }) => {
     setAnalysisError(null);
     setHasAnalysed(false);
   }, [datasetId, selectedStreams]);
+
+  // Opening the replay dataset starts a fresh replay, unless one is already
+  // running (then this viewer joins it). A saved run never restarts it.
+  useEffect(() => {
+    if (runId) return undefined;
+    let cancelled = false;
+    getReplayStatus()
+      .then(async (status) => {
+        if (cancelled || !status?.enabled || String(status.datasetId) !== String(datasetId)) return;
+        const live = status.running ? status : await startReplay();
+        if (!cancelled) setReplay(live);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [datasetId, runId]);
+
+  // While the replay runs, reload the readings every 3 seconds.
+  useEffect(() => {
+    if (!replay?.running) return undefined;
+    const timer = setInterval(async () => {
+      try {
+        const status = await getReplayStatus();
+        setReplay(status);
+      } catch { /* keep the last status */ }
+      setRefreshKey((key) => key + 1);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [replay?.running]);
+
+  const restartReplay = useCallback(async () => {
+    try {
+      setReplay(await startReplay({ force: true }));
+      setRefreshKey((key) => key + 1);
+    } catch { /* the banner keeps the last status */ }
+  }, []);
 
   // FE-02: reopen a saved run in this same view (?run=<runId>).
   const [savedRun, setSavedRun] = useState(null);
@@ -419,6 +458,24 @@ const Dashboard = ({ datasetId, runId = null, onDatasetName }) => {
   // --- REST OF THE COMPONENT ---
   return (
     <div className="dashboard-page">
+
+      {replay && (
+        <section className={`dashboard-section live-replay-banner ${replay.running ? 'is-live' : ''}`} aria-live="polite">
+          <div>
+            <strong>
+              <span className="live-dot" aria-hidden="true" />
+              {replay.running ? 'Live sensor feed (MQTT)' : 'Live sensor feed finished'}
+            </strong>
+            <span>
+              {replay.sent.toLocaleString()} of {replay.total.toLocaleString()} readings received
+              {replay.lastReadingTime ? `, latest reading ${new Date(replay.lastReadingTime).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}
+            </span>
+          </div>
+          <button type="button" className="refresh-control-button" onClick={restartReplay}>
+            Restart feed
+          </button>
+        </section>
+      )}
 
       {/* =====================================================
           DASHBOARD NOTES

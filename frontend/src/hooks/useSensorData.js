@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getSensorData } from '../services/sensorService';
 
 export const useSensorData = (
   datasetId,
   useMock = false,
   baseUrl,
+  refreshKey = 0,
 ) => {
+  // A refresh (live replay) reloads quietly, without the loading screen.
+  const loadedDatasetRef = useRef(null);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -84,10 +87,13 @@ export const useSensorData = (
 
     const loadSensorData = async () => {
       try {
-        setLoading(true);
-        setError(null);
-        setIsEmpty(false);
-        setIsValid(true);
+        const quiet = loadedDatasetRef.current === datasetId;
+        if (!quiet) {
+          setLoading(true);
+          setError(null);
+          setIsEmpty(false);
+          setIsValid(true);
+        }
 
         const response = await getSensorData(datasetId, {
           useMock,
@@ -127,6 +133,7 @@ export const useSensorData = (
           setData(response);
           setIsEmpty(true);
           setIsValid(true);
+          loadedDatasetRef.current = datasetId;
 
           return;
         }
@@ -134,6 +141,7 @@ export const useSensorData = (
         setData(response);
         setIsEmpty(false);
         setIsValid(true);
+        loadedDatasetRef.current = datasetId;
       } catch (err) {
         if (!active) {
           return;
@@ -160,7 +168,7 @@ export const useSensorData = (
     return () => {
       active = false;
     };
-  }, [datasetId, useMock, baseUrl]);
+  }, [datasetId, useMock, baseUrl, refreshKey]);
 
   return {
     data,

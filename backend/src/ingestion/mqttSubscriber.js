@@ -16,10 +16,10 @@ const timeseriesRepository = new TimeseriesRepository();
 
 // field number -> logical metric used by Analytics and the Frontend.
 const WEATHER_MAPPINGS = Object.freeze([
-  { storageField: "field1", sourceField: "temperature", displayName: "Temperature" },
-  { storageField: "field2", sourceField: "humidity", displayName: "Humidity" },
-  { storageField: "field3", sourceField: "pressure", displayName: "Pressure" },
-  { storageField: "field4", sourceField: "wind_speed", displayName: "Wind speed" },
+  { storageField: "field1", sourceField: "temperature", displayName: "Temperature", unit: "°C" },
+  { storageField: "field2", sourceField: "humidity", displayName: "Humidity", unit: "%" },
+  { storageField: "field3", sourceField: "pressure", displayName: "Pressure", unit: "hPa" },
+  { storageField: "field4", sourceField: "wind_speed", displayName: "Wind speed", unit: "km/h" },
 ]);
 const FIELDS = WEATHER_MAPPINGS.map((mapping) => mapping.storageField);
 

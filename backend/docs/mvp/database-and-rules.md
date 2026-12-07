@@ -14,6 +14,8 @@ Moved from the backend README. Commands run from `backend/`.
    service account.
 3. Apply `src/db/schema.sql` using the normal database setup process.
 4. Run `npm run migrate:dataset-import` to create dataset field mappings.
+5. Run `npm run migrate:field-units` to add optional `unit` metadata on field
+   mappings (weather domain template / FE-07).
 
 The base schema already includes the final UTC timestamp and soft-delete
 definitions, so do not run the upgrade-only timestamp or soft-delete migrations
@@ -31,6 +33,7 @@ npm run migrate:dataset-import
 npm run migrate:timeseries-utc
 npm run migrate:soft-delete
 npm run migrate:thingspeak-owner
+npm run migrate:field-units
 ```
 
 Before `npm run migrate:soft-delete`, every existing dataset must have a valid

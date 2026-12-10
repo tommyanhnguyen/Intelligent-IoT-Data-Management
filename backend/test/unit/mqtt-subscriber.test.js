@@ -32,6 +32,22 @@ test("weather fields map to logical metric names", () => {
   );
 });
 
+test("weather fields include display units", () => {
+  assert.deepEqual(
+    WEATHER_MAPPINGS.map((mapping) => ({
+      sourceField: mapping.sourceField,
+      displayName: mapping.displayName,
+      unit: mapping.unit,
+    })),
+    [
+      { sourceField: "temperature", displayName: "Temperature", unit: "°C" },
+      { sourceField: "humidity", displayName: "Humidity", unit: "%" },
+      { sourceField: "pressure", displayName: "Pressure", unit: "hPa" },
+      { sourceField: "wind_speed", displayName: "Wind speed", unit: "km/h" },
+    ],
+  );
+});
+
 test("the same reading time always gets the same entry_id", () => {
   assert.equal(entryIdFor("2026-09-01T00:00:00Z"), 1788220800);
   assert.equal(entryIdFor("2026-09-01T00:00:00.000Z"), entryIdFor("2026-09-01T00:00:00Z"));

@@ -15,4 +15,7 @@ router.use(require('./seriesRoutes'));       // GET/POST /api/datasets/:datasetI
 // Timestamp routes
 router.use(require('./timestampsRoutes'));   // GET /api/datasets/:datasetId/timestamps
 
+// Live weather replay routes
+router.use(require('./replayRoutes'));       // GET/POST /api/replay/weather
+
 module.exports = router;

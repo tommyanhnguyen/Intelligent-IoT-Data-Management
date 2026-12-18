@@ -1574,3 +1574,44 @@
   flex: 0 0 auto;
   vertical-align: middle;
 }
+
+/* Live weather replay banner */
+.live-replay-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.live-replay-banner div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.live-replay-banner strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.live-replay-banner span {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.live-replay-banner.is-live .live-dot {
+  background: #16a34a;
+  animation: live-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  50% { opacity: 0.3; }
+}

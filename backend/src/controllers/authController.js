@@ -45,6 +45,13 @@ function setSession(res, req, session) {
   return success(res, req, 200, session.data);
 }
 async function register(req, res) {
+  // Public demo links run with ALLOW_REGISTRATION=false: demo accounts only.
+  if (process.env.ALLOW_REGISTRATION === "false") {
+    return error(res, req, Object.assign(new Error("Registration is closed for this demo."), {
+      status: 403,
+      code: "REGISTRATION_CLOSED",
+    }));
+  }
   try {
     return success(res, req, 201, { user: await auth.register(req.body) });
   } catch (err) {

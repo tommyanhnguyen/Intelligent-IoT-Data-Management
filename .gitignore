@@ -46,3 +46,5 @@ data_science/outputs/*.png
 .env.test.local
 .env.production.local
 venv/
+# Public demo link logs and pids
+.public-demo/

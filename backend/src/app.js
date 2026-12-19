@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const pool = require("./db/pool");
 
 const { assertProductionAuthConfig } = require("./config/authConfig");
@@ -32,6 +33,8 @@ function createApp() {
   assertProductionAuthConfig();
 
   const app = express();
+  app.set("trust proxy", 1);
+  app.use(helmet());
 
   const origin = process.env.FRONTEND_ORIGIN;
 

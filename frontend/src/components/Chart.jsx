@@ -9,9 +9,10 @@ import {
   YAxis,
 } from 'recharts';
 
-import { getChartColor } from "../utils/chartColors.js";
+import { useChartTheme } from '../utils/chartTheme.jsx';
+import { getSeriesStyle } from '../utils/chartThemeConfig.js';
 import { parseSensorReading } from "../utils/sensorReading.js";
-import SensorReadingDot from "./SensorReadingDot.jsx";
+import SensorReadingDot, { SeriesMarker } from "./SensorReadingDot.jsx";
 import { makeAxisFormatter } from "../utils/timeAxis.js";
 
 const formatTimestamp = (timestamp) => {
@@ -231,6 +232,31 @@ const TimelineTooltip = ({
   );
 };
 
+const TimelineLegend = ({ selectedStreams, streamLabels, seriesStyles }) => (
+  <ul className="sensor-chart-legend" aria-label="Sensor timeline series">
+    {selectedStreams.map((stream, index) => {
+      const style = seriesStyles[index];
+      return (
+        <li key={stream}>
+          <svg aria-hidden="true" viewBox="0 0 36 16" focusable="false">
+            <line
+              x1="1"
+              y1="8"
+              x2="35"
+              y2="8"
+              stroke={style.color}
+              strokeWidth="3"
+              strokeDasharray={style.dasharray || undefined}
+            />
+            <SeriesMarker cx={18} cy={8} stroke={style.color} marker={style.marker} />
+          </svg>
+          <span>{streamLabels[stream] || stream}</span>
+        </li>
+      );
+    })}
+  </ul>
+);
+
 const Chart = ({
   data,
   selectedStreams,
@@ -238,6 +264,7 @@ const Chart = ({
   alerts = [],
   highlightedStream = null,
 }) => {
+  const { theme } = useChartTheme();
   if (selectedStreams.length === 0) {
     return (
       <p className="chart-empty-state">
@@ -256,6 +283,8 @@ const Chart = ({
 
   const isMultiStream =
     selectedStreams.length >= 2;
+
+  const seriesStyles = selectedStreams.map((_, index) => getSeriesStyle(theme, index));
 
   const stats = Object.fromEntries(
     selectedStreams.map((stream) => [
@@ -439,7 +468,7 @@ const Chart = ({
           }}
         >
           <CartesianGrid
-            stroke="#e2e8f0"
+            stroke="var(--chart-grid)"
             strokeDasharray="3 3"
             vertical={true}
           />
@@ -449,14 +478,14 @@ const Chart = ({
             minTickGap={30}
             tickFormatter={makeAxisFormatter(data)}
             tick={{
-              fill: '#64748b',
+              fill: 'var(--chart-muted-text)',
               fontSize: 12,
             }}
             label={{
               value: 'Time',
               position: 'insideBottom',
               offset: -10,
-              fill: '#334155',
+              fill: 'var(--chart-axis-text)',
               fontSize: 12,
               fontWeight: 700,
             }}
@@ -464,7 +493,7 @@ const Chart = ({
 
           <YAxis
             tick={{
-              fill: '#64748b',
+              fill: 'var(--chart-muted-text)',
               fontSize: 12,
             }}
             label={{
@@ -473,7 +502,7 @@ const Chart = ({
                 : 'Value',
               angle: -90,
               position: 'insideLeft',
-              fill: '#334155',
+              fill: 'var(--chart-axis-text)',
               fontSize: 12,
               fontWeight: 700,
             }}
@@ -490,33 +519,34 @@ const Chart = ({
           />
 
           <Legend
-            wrapperStyle={{
-              paddingTop: 12,
-              fontSize: 12,
-            }}
+            content={<TimelineLegend selectedStreams={selectedStreams} streamLabels={streamLabels} seriesStyles={seriesStyles} />}
           />
 
           {selectedStreams.map(
-            (stream, index) => (
+            (stream, index) => {
+              const seriesStyle = seriesStyles[index];
+              return (
               <Line
                 key={stream}
                 type="monotone"
                 dataKey={stream}
                 name={streamLabels[stream] || stream}
-                stroke={getChartColor(index)}
+                stroke={seriesStyle.color}
+                strokeDasharray={seriesStyle.dasharray}
                 strokeWidth={
-                  highlightedStream === stream ? 4 : 2.5
+                  highlightedStream === stream ? 4 : 3
                 }
                 strokeOpacity={
                   highlightedStream && highlightedStream !== stream
                     ? 0.2
                     : 1
                 }
-                dot={<SensorReadingDot />}
+                dot={<SensorReadingDot marker={seriesStyle.marker} />}
                 activeDot={{ r: 4 }}
                 connectNulls={false}
               />
-            )
+              );
+            }
           )}
         </LineChart>
       </ResponsiveContainer>

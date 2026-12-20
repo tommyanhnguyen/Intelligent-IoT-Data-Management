@@ -283,7 +283,9 @@ const RelationshipChangesTimeline = ({
                                             <div className="relationship-change" 
                                             key={alert.alert_id ?? `${pair.join("-")}-${index}`} 
                                             style = {{left: `${left}%`, width: `${width}%`,}} 
-                                            tabIndex={0}>
+                                            tabIndex={0}
+                                            role="img"
+                                            aria-label={`Relationship change: ${getDisplayName(pair[0])} and ${getDisplayName(pair[1])}, ${formatTime(alert.time_window.start)} to ${formatTime(alert.time_window.end)}`}>
 
                                                 <div className="relationship-tooltip">
                                                     <strong>Relationship Changed</strong>

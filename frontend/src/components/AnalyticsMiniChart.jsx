@@ -7,7 +7,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { getChartColor } from "../utils/chartColors.js";
+import { useChartTheme } from '../utils/chartTheme.jsx';
+import { getSeriesStyle } from '../utils/chartThemeConfig.js';
 import SensorReadingDot from "./SensorReadingDot.jsx";
 import { makeAxisFormatter } from "../utils/timeAxis.js";
 
@@ -18,6 +19,8 @@ const AnalyticsMiniChart = ({
   colorIndex,
   onClick,
 }) => {
+  const { theme } = useChartTheme();
+  const seriesStyle = getSeriesStyle(theme, colorIndex);
   if (!data || data.length === 0) {
     return (
       <div className="insight-mini-chart-empty">
@@ -51,7 +54,7 @@ const AnalyticsMiniChart = ({
           }}
         >
           <CartesianGrid
-            stroke="#e2e8f0"
+            stroke="var(--chart-grid)"
             strokeDasharray="3 3"
             vertical={false}
           />
@@ -60,7 +63,7 @@ const AnalyticsMiniChart = ({
             dataKey="created_at"
             tickFormatter={makeAxisFormatter(data)}
             tick={{
-              fill: "#64748b",
+              fill: 'var(--chart-muted-text)',
               fontSize: 10,
             }}
             minTickGap={28}
@@ -68,7 +71,7 @@ const AnalyticsMiniChart = ({
 
           <YAxis
             tick={{
-              fill: "#64748b",
+              fill: 'var(--chart-muted-text)',
               fontSize: 10,
             }}
             width={48}
@@ -88,7 +91,8 @@ const AnalyticsMiniChart = ({
             ]}
             contentStyle={{
               borderRadius: 8,
-              borderColor: "#dbeafe",
+              borderColor: 'var(--chart-tooltip-border)',
+              color: 'var(--chart-text)',
               fontSize: 11,
             }}
           />
@@ -97,9 +101,10 @@ const AnalyticsMiniChart = ({
             type="linear"
             dataKey={stream}
             name={displayName || stream}
-            stroke={getChartColor(colorIndex)}
-            strokeWidth={2}
-            dot={<SensorReadingDot />}
+            stroke={seriesStyle.color}
+            strokeDasharray={seriesStyle.dasharray}
+            strokeWidth={2.5}
+            dot={<SensorReadingDot marker={seriesStyle.marker} />}
             activeDot={{ r: 4 }}
             connectNulls={false}
             isAnimationActive={false}

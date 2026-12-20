@@ -38,7 +38,7 @@
   max-width: 100%;
   min-height: 42px;
   padding: 0.55rem 2rem 0.55rem 0.7rem;
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--chart-border, #64748b);
   border-radius: 9px;
   background: #fff;
   color: #0f172a;
@@ -126,9 +126,21 @@
   font-weight: 700;
 }
 
-.analysis-history__severity[data-severity="HIGH"] { background: #fee2e2; color: #991b1b; }
-.analysis-history__severity[data-severity="MEDIUM"] { background: #fef3c7; color: #92400e; }
-.analysis-history__severity[data-severity="LOW"] { background: #dbeafe; color: #1e40af; }
+.analysis-history__severity[data-severity="HIGH"] {
+  background: var(--chart-severity-high-bg, #fee2e2);
+  color: var(--chart-severity-high-fg, #991b1b);
+  border: 1px solid var(--chart-severity-high-border, #dc2626);
+}
+.analysis-history__severity[data-severity="MEDIUM"] {
+  background: var(--chart-severity-medium-bg, #fef3c7);
+  color: var(--chart-severity-medium-fg, #92400e);
+  border: 1px solid var(--chart-severity-medium-border, #d97706);
+}
+.analysis-history__severity[data-severity="LOW"] {
+  background: var(--chart-severity-low-bg, #dbeafe);
+  color: var(--chart-severity-low-fg, #1e40af);
+  border: 1px solid var(--chart-severity-low-border, #2563eb);
+}
 
 .analysis-history__run-action {
   text-align: right;
@@ -145,6 +157,23 @@
   text-decoration: underline;
 }
 
+.analysis-history__filter select:focus-visible,
+.analysis-history__link:focus-visible,
+.analysis-history__button:focus-visible {
+  outline: 3px solid var(--chart-focus, #005f9e);
+  outline-offset: 3px;
+}
+
+:root[data-chart-theme="monochrome"] .analysis-history__streams li {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+:root[data-chart-theme="monochrome"] .analysis-history__link,
+:root[data-chart-theme="monochrome"] .analysis-history__button:not(:disabled) {
+  color: #111827;
+}
+
 .analysis-history__pagination {
   justify-content: flex-end;
   border-top: 1px solid #e2e8f0;
@@ -155,7 +184,7 @@
 
 .analysis-history__button {
   min-height: 40px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--chart-border, #64748b);
   background: #fff;
   color: #1d4ed8;
   font-size: 0.86rem;

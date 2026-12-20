@@ -53,6 +53,11 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--chart-focus, #005f9e);
+  outline-offset: 3px;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

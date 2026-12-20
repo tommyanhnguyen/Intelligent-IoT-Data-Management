@@ -47,15 +47,15 @@
 }
 
 .alert-card--high {
-  border-left-color: #dc2626;
+  border-left-color: var(--chart-severity-high-border, #dc2626);
 }
 
 .alert-card--medium {
-  border-left-color: #d97706;
+  border-left-color: var(--chart-severity-medium-border, #d97706);
 }
 
 .alert-card--low {
-  border-left-color: #2563eb;
+  border-left-color: var(--chart-severity-low-border, #2563eb);
 }
 
 .alert-card-header {
@@ -69,8 +69,9 @@
 .alert-severity {
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--chart-severity-high-bg, #fee2e2);
+  color: var(--chart-severity-high-fg, #991b1b);
+  border: 1px solid var(--chart-severity-high-border, #dc2626);
   font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.04em;
@@ -78,13 +79,15 @@
 }
 
 .alert-card--medium .alert-severity {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--chart-severity-medium-bg, #fef3c7);
+  color: var(--chart-severity-medium-fg, #92400e);
+  border-color: var(--chart-severity-medium-border, #d97706);
 }
 
 .alert-card--low .alert-severity {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--chart-severity-low-bg, #dbeafe);
+  color: var(--chart-severity-low-fg, #1e40af);
+  border-color: var(--chart-severity-low-border, #2563eb);
 }
 
 .alert-timestamp {
@@ -95,7 +98,7 @@
 
 .alert-type {
   margin: 0 0 0.45rem;
-  color: #b91c1c;
+  color: var(--chart-anomaly, #b91c1c);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -249,4 +252,31 @@
     height: 0.35rem;
     color: transparent;
   }
+}
+
+:root[data-chart-theme="monochrome"] .active-alerts-panel,
+:root[data-chart-theme="monochrome"] .alert-card,
+:root[data-chart-theme="monochrome"] .alert-metadata-item {
+  background: #f9fafb;
+  border-color: #6b7280;
+}
+
+:root[data-chart-theme="monochrome"] .alert-card {
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-chart-theme="monochrome"] .active-alerts-title,
+:root[data-chart-theme="monochrome"] .active-alerts-count {
+  color: #111827;
+  background: #e5e7eb;
+}
+
+:root[data-chart-theme="monochrome"] .active-alerts-title {
+  background: transparent;
+}
+
+:root[data-chart-theme="monochrome"] .alert-supporting-values,
+:root[data-chart-theme="monochrome"] .alert-time-window {
+  border-top-color: #d1d5db;
 }

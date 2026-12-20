@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { logoutUser } from "../services/authClient";
 import { ANALYSIS_HISTORY_PATH } from "../utils/analysisHistoryRoutes";
+import ChartThemeSelector from './ChartThemeSelector.jsx';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -35,6 +36,8 @@ const Navbar = () => {
 
         {/* RIGHT SIDE */}
         <div className="navbar__actions">
+          <ChartThemeSelector />
+
           <Link
             to="/home"
             className="navbar__link"

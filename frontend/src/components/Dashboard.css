@@ -354,9 +354,10 @@
 .interval-control button:focus,
 .interval-control select:focus,
 .time-range-button:focus {
-  outline: none;
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  outline: 3px solid var(--chart-focus, #005f9e);
+  outline-offset: 2px;
+  border-color: var(--chart-focus, #005f9e) !important;
+  box-shadow: none !important;
 }
 
 
@@ -953,10 +954,11 @@
 
 .sensor-chart-tooltip {
   background: #ffffff;
-  border: 1px solid #dbeafe;
+  border: 1px solid var(--chart-tooltip-border, #64748b);
   border-radius: 10px;
   padding: 10px 12px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  color: var(--chart-text, #0f172a);
 }
 
 .sensor-tooltip-row {
@@ -970,11 +972,11 @@
 
 .sensor-anomaly-tooltip {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--chart-tooltip-border, #64748b);
   border-radius: 10px;
   padding: 12px 14px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
-  color: #0f172a;
+  color: var(--chart-text, #0f172a);
 }
 
 
@@ -985,8 +987,8 @@
   margin-top: 7px !important;
   padding: 3px 7px;
   border-radius: 5px;
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--chart-anomaly-surface, #fff1f2);
+  color: var(--chart-anomaly, #9f1239);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1113,11 +1115,11 @@
 }
 
 .status-good {
-  background: #22c55e;
+  background: var(--chart-status-good, #16a34a);
 }
 
 .status-down {
-  background: #ef4444;
+  background: var(--chart-status-down, #dc2626);
 }
 
 
@@ -1342,7 +1344,7 @@
 }
 
 .insight-mini-chart--clickable:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 3px solid var(--chart-focus, #005f9e);
   outline-offset: 3px;
 }
 
@@ -1448,15 +1450,15 @@
 }
 
 .status-good {
-  background: #22c55e;
+  background: var(--chart-status-good, #16a34a);
 }
 
 .status-down {
-  background: #ef4444;
+  background: var(--chart-status-down, #dc2626);
 }
 
 .status-checking {
-  background: #94a3b8;
+  background: var(--chart-status-checking, #64748b);
 }
 
 .developer-status-bar .developer-metrics-link {
@@ -1534,8 +1536,41 @@
 }
 
 .stream-chip:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 3px solid var(--chart-focus, #005f9e);
   outline-offset: 2px;
+}
+
+.sensor-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  color: var(--chart-axis-text, #334155);
+  font-size: 0.78rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.sensor-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sensor-chart-legend svg {
+  width: 36px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.clear-highlight-btn:focus-visible,
+.insight-details-toggle:focus-visible,
+.refresh-control-button:focus-visible,
+.run-analysis-btn:focus-visible {
+  outline: 3px solid var(--chart-focus, #005f9e);
+  outline-offset: 3px;
 }
 
 /* FE-02: banner shown when a saved run is reopened from Analysis History */
@@ -1573,4 +1608,39 @@
 .refresh-icon {
   flex: 0 0 auto;
   vertical-align: middle;
+}
+
+:root[data-chart-theme="monochrome"] .summary-pill,
+:root[data-chart-theme="monochrome"] .empty-state,
+:root[data-chart-theme="monochrome"] .status-message,
+:root[data-chart-theme="monochrome"] .saved-run-banner {
+  background: #f3f4f6;
+  border-color: #6b7280;
+  color: #111827;
+}
+
+:root[data-chart-theme="monochrome"] .summary-pill span,
+:root[data-chart-theme="monochrome"] .saved-run-banner span {
+  color: #374151;
+}
+
+:root[data-chart-theme="monochrome"] .summary-pill strong,
+:root[data-chart-theme="monochrome"] .saved-run-banner a,
+:root[data-chart-theme="monochrome"] .insight-details-toggle:hover,
+:root[data-chart-theme="monochrome"] .developer-status-bar .developer-metrics-link {
+  color: #111827;
+}
+
+:root[data-chart-theme="monochrome"] .stream-chip.selected,
+:root[data-chart-theme="monochrome"] .run-analysis-btn {
+  background: #1f2937 !important;
+  border-color: #111827 !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+:root[data-chart-theme="monochrome"] .refresh-control-button {
+  background: #e5e7eb;
+  border: 1px solid #4b5563;
+  color: #111827;
 }

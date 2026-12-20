@@ -22,7 +22,7 @@
 .relationship-description {
     margin: 0.35rem 0 0;
 
-    color: #64748b;
+    color: var(--chart-muted-text, #475569);
 
     font-size: 0.9rem;
 }
@@ -93,12 +93,15 @@
 
     min-width: 5px;
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(251, 113, 133, 0.25),
-            rgba(251, 113, 133, 0.4)
-        );
+    background-color: var(--chart-relationship-surface, #ede9fe);
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 5px,
+        color-mix(in srgb, var(--chart-relationship, #6d28d9) 45%, transparent) 5px,
+        color-mix(in srgb, var(--chart-relationship, #6d28d9) 45%, transparent) 8px
+    );
+    border: 1px solid var(--chart-relationship, #6d28d9);
 
     cursor: pointer;
 
@@ -110,10 +113,12 @@
 
 .relationship-change:hover,
 .relationship-change:focus {
-    background:
-        rgba(251, 113, 133, 0.5);
+    background-color: color-mix(in srgb, var(--chart-relationship, #6d28d9) 20%, #ffffff);
+}
 
-    outline: none;
+.relationship-change:focus-visible {
+    outline: 3px solid var(--chart-focus, #005f9e);
+    outline-offset: 3px;
 }
 
 /* Small point shown on hover */
@@ -160,7 +165,7 @@
 
     padding: 0.65rem 0.75rem;
 
-    border: 1px solid #d7e2ee;
+    border: 1px solid var(--chart-tooltip-border, #64748b);
     border-radius: 6px;
 
     background: white;
@@ -169,7 +174,7 @@
         0 5px 15px
         rgba(15, 23, 42, 0.12);
 
-    color: #52637a;
+    color: var(--chart-text, #0f172a);
 
     font-size: 0.75rem;
     line-height: 1.35;
@@ -202,10 +207,8 @@
         0;
 }
 
-.relationship-change:hover
-.relationship-tooltip,
-.relationship-change:focus
-.relationship-tooltip {
+.relationship-change:hover .relationship-tooltip,
+.relationship-change:focus .relationship-tooltip {
     display: block;
 }
 
@@ -236,7 +239,7 @@
 
     top: 7px;
 
-    color: #66809f;
+    color: var(--chart-muted-text, #475569);
 
     font-size: 0.72rem;
 
@@ -278,12 +281,15 @@
 
     border-radius: 4px;
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(251, 113, 133, 0.45),
-            rgba(251, 113, 133, 0.65)
-        );
+    background-color: var(--chart-relationship-surface, #ede9fe);
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 5px,
+        color-mix(in srgb, var(--chart-relationship, #6d28d9) 45%, transparent) 5px,
+        color-mix(in srgb, var(--chart-relationship, #6d28d9) 45%, transparent) 8px
+    );
+    border: 1px solid var(--chart-relationship, #6d28d9);
 }
 
 

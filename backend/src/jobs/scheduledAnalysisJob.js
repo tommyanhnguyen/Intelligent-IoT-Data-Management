@@ -1,8 +1,17 @@
-const { ensureThingSpeakDataset } = require("../services/thingspeakService");
+const datasetRepository = require("../repositories/datasetRepository");
 const analyseService = require("../services/analyseService");
 const analysisRepository = require("../repositories/analysisRepository");
 
 const DEFAULT_INTERVAL_MS = 5 * 60 * 1000;
+
+// BE-06 runs on the live weather replay (MQTT) by default.
+function resolveDatasetName() {
+  return (
+    process.env.SCHEDULED_ANALYSIS_DATASET_NAME ||
+    process.env.MQTT_DATASET_NAME ||
+    "weather-live"
+  );
+}
 
 function resolveIntervalMs() {
   const value = Number(
@@ -18,13 +27,17 @@ function resolveIntervalMs() {
 
 function startScheduledAnalysisJob({
   enabled = process.env.SCHEDULED_ANALYSIS_ENABLED === "true",
-  intervalMs = resolveIntervalMs(),
+  intervalMs,
   logger = console,
 } = {}) {
   if (!enabled) {
     logger.info("Scheduled analysis is disabled.");
     return { stop() {} };
   }
+
+  // Read the interval only when the job is on, so a bad value cannot
+  // stop the backend while the job is disabled.
+  intervalMs = intervalMs ?? resolveIntervalMs();
 
   let running = false;
 
@@ -44,7 +57,13 @@ function startScheduledAnalysisJob({
       const slot = Math.floor(Date.now() / intervalMs);
       const scheduledFor = new Date(slot * intervalMs);
 
-      const dataset = await ensureThingSpeakDataset();
+      const targetName = resolveDatasetName();
+      const dataset = await datasetRepository.findByName(targetName, ownerId);
+
+      if (!dataset) {
+        logger.info(`Scheduled analysis: dataset "${targetName}" not found yet.`);
+        return;
+      }
       const alreadyProcessed = await analysisRepository.hasScheduledRun({
         userId: ownerId,
         datasetId: dataset.id,
@@ -130,6 +149,7 @@ function startScheduledAnalysisJob({
 
 module.exports = {
   DEFAULT_INTERVAL_MS,
+  resolveDatasetName,
   resolveIntervalMs,
   startScheduledAnalysisJob,
 };

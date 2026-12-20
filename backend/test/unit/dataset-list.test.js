@@ -60,6 +60,7 @@ test("findById returns dataset detail with its total persisted row count", async
               storageField: "field1",
               sourceDataType: "number",
               displayName: "Temperature",
+              unit: "°C",
             },
           ],
         },
@@ -86,6 +87,7 @@ test("findById returns dataset detail with its total persisted row count", async
           storageField: "field1",
           sourceDataType: "number",
           displayName: "Temperature",
+          unit: "°C",
         },
       ],
     });
@@ -94,6 +96,7 @@ test("findById returns dataset detail with its total persisted row count", async
     assert.match(query, /COUNT\(\*\)::integer/);
     assert.match(query, /FROM dataset_field_mappings m/);
     assert.match(query, /AS mappings/);
+    assert.match(query, /'unit', m\.unit/);
     assert.match(query, /timestamp_field AS "timestampField"/);
     assert.match(query, /d\.description/);
     assert.match(query, /WHERE d\.id = \$1/);

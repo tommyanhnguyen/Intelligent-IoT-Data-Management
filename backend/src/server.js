@@ -6,6 +6,7 @@ const db = require("./db/pool");
 const { runMigrations } = require("./db/migrate");
 const { startThingSpeakPolling } = require("./services/thingspeakService");
 const { startDatasetCleanupJob } = require("./jobs/datasetCleanupJob");
+const { startScheduledAnalysisJob } = require("./jobs/scheduledAnalysisJob");
 const { startMqttIngestion } = require("./ingestion/mqttSubscriber");
 const port = process.env.PORT || 3000;
 
@@ -17,6 +18,7 @@ async function start() {
   app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
     startThingSpeakPolling();
+    startScheduledAnalysisJob();
     startDatasetCleanupJob();
     startMqttIngestion().catch((error) =>
       console.error("MQTT ingestion failed to start:", error.message),

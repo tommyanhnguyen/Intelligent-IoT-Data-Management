@@ -54,6 +54,7 @@ async function runMigrations(db, options = {}) {
     try {
       await db.query(fs.readFileSync(path.join(dir, file), "utf8"));
     } catch (error) {
+      console.error("ORIGINAL DATABASE ERROR:", error);
       throw new Error(`Migration ${file} failed: ${error.message}`);
     }
   }

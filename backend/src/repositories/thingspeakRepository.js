@@ -2,11 +2,13 @@ const fs = require("fs");
 const path = require("path");
 
 class ThingSpeakRepository {
-
   // Retrieves mock ThingSpeak data from local JSON file
   async getMockThingSpeakData() {
     try {
-      const filePath = path.join(__dirname, "../../data/samples/thingspeak.json");
+      const filePath = path.join(
+        __dirname,
+        "../../data/samples/thingspeak.json",
+      );
       const rawData = fs.readFileSync(filePath, "utf-8");
       return JSON.parse(rawData);
     } catch (error) {
@@ -16,7 +18,10 @@ class ThingSpeakRepository {
 
   async saveThingSpeakData(data) {
     try {
-      const filePath = path.join(__dirname, "../../data/samples/thingspeak.json");
+      const filePath = path.join(
+        __dirname,
+        "../../data/samples/thingspeak.json",
+      );
       fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
       return data;
     } catch (error) {
@@ -28,7 +33,7 @@ class ThingSpeakRepository {
   async fetchChannelFeed() {
     const channelId = process.env.THINGSPEAK_CHANNEL_ID;
     const readApiKey = process.env.THINGSPEAK_READ_API_KEY;
-    const results = process.env.THINGSPEAK_RESULTS || 10;
+    const results = process.env.THINGSPEAK_RESULTS || 100;
 
     if (!channelId) {
       throw new Error("THINGSPEAK_CHANNEL_ID is missing in .env");
@@ -43,7 +48,9 @@ class ThingSpeakRepository {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(`ThingSpeak request failed with status ${response.status}`);
+      throw new Error(
+        `ThingSpeak request failed with status ${response.status}`,
+      );
     }
 
     return await response.json();

@@ -263,7 +263,7 @@ class AnalysisRepository {
     );
 
     if (result.rows.length === 0) {
-      throw repositoryError("RUN_NOT_FOUND", 404, "Analysis run not found");
+      throw repositoryError("RUN_NOT_FOUND", 404, "No analysis runs found");
     }
 
     const alerts = await loadAlerts(client, result.rows[0].id);
